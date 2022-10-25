@@ -12,6 +12,7 @@ class DecoderTest extends TestCase
 
     /**
      * @before
+     * @return void
      */
     public function setUpDecoder()
     {
@@ -19,6 +20,7 @@ class DecoderTest extends TestCase
         $this->decoder = new Decoder($this->input);
     }
 
+    /** @return void */
     public function testEmitDataArrayWillForward()
     {
         $this->decoder->on('data', $this->expectCallableOnceWith(array(1, 2)));
@@ -26,6 +28,7 @@ class DecoderTest extends TestCase
         $this->input->emit('data', array("[1, 2]\n"));
     }
 
+    /** @return void */
     public function testEmitDataStringWillForward()
     {
         $this->decoder->on('data', $this->expectCallableOnceWith('hello'));
@@ -33,6 +36,7 @@ class DecoderTest extends TestCase
         $this->input->emit('data', array("\"hello\"\n"));
     }
 
+    /** @return void */
     public function testEmitDataNullWillForward()
     {
         $this->decoder->on('data', $this->expectCallableOnceWith(null));
@@ -40,6 +44,7 @@ class DecoderTest extends TestCase
         $this->input->emit('data', array("null\n"));
     }
 
+    /** @return void */
     public function testEmitDataNullWithoutNewlineWillNotForward()
     {
         $this->decoder->on('data', $this->expectCallableNever());
@@ -47,6 +52,7 @@ class DecoderTest extends TestCase
         $this->input->emit('data', array("null"));
     }
 
+    /** @return void */
     public function testEmitDataNullInMultipleChunksWillForward()
     {
         $this->decoder->on('data', $this->expectCallableOnceWith(null));
@@ -56,6 +62,7 @@ class DecoderTest extends TestCase
         $this->input->emit('data', array("\n"));
     }
 
+    /** @return void */
     public function testEmitDataBigIntOptionWillForwardAsString()
     {
         if (!defined('JSON_BIGINT_AS_STRING')) {
@@ -67,6 +74,7 @@ class DecoderTest extends TestCase
         $this->input->emit('data', array("999888777666555444333222111000\n"));
     }
 
+    /** @return void */
     public function testEmitDataWithInvalidTypeWillForwardErrorWithUnexpectedValueException()
     {
         $this->decoder->on('data', $this->expectCallableNever());
@@ -75,6 +83,7 @@ class DecoderTest extends TestCase
         $this->input->emit('data', array(false));
     }
 
+    /** @return void */
     public function testEmitDataErrorWillForwardError()
     {
         $this->decoder->on('data', $this->expectCallableNever());
@@ -91,6 +100,7 @@ class DecoderTest extends TestCase
         $this->assertEquals(JSON_ERROR_SYNTAX, $error->getCode());
     }
 
+    /** @return void */
     public function testEmitDataErrorWillForwardErrorAlsoWhenCreatedWithThrowOnError()
     {
         if (!defined('JSON_THROW_ON_ERROR')) {
@@ -106,6 +116,7 @@ class DecoderTest extends TestCase
         $this->input->emit('data', array("invalid\n"));
     }
 
+    /** @return void */
     public function testEmitDataOverflowWillForwardError()
     {
         $this->decoder->on('data', $this->expectCallableNever());
@@ -115,6 +126,7 @@ class DecoderTest extends TestCase
         $this->input->emit('data', array(str_repeat(".", 40000) . "\"\n"));
     }
 
+    /** @return void */
     public function testEmitDataWithExactLimitWillForward()
     {
         $this->decoder = new Decoder($this->input, false, 512, 0, 4);
@@ -125,6 +137,7 @@ class DecoderTest extends TestCase
         $this->input->emit('data', array("null\n"));
     }
 
+    /** @return void */
     public function testEmitDataOverflowBehindExactLimitWillForwardError()
     {
         $this->decoder = new Decoder($this->input, false, 512, 0, 3);
@@ -135,6 +148,7 @@ class DecoderTest extends TestCase
         $this->input->emit('data', array("null"));
     }
 
+    /** @return void */
     public function testEmitDataErrorWithoutNewlineWillNotForward()
     {
         $this->decoder->on('data', $this->expectCallableNever());
@@ -143,6 +157,7 @@ class DecoderTest extends TestCase
         $this->input->emit('data', array("invalid"));
     }
 
+    /** @return void */
     public function testEmitDataErrorInMultipleChunksWillForwardError()
     {
         $this->decoder->on('data', $this->expectCallableNever());
@@ -152,6 +167,7 @@ class DecoderTest extends TestCase
         $this->input->emit('data', array("id\n"));
     }
 
+    /** @return void */
     public function testEmitEndWillForwardEnd()
     {
         $this->decoder->on('data', $this->expectCallableNever());
@@ -160,6 +176,7 @@ class DecoderTest extends TestCase
         $this->input->emit('end');
     }
 
+    /** @return void */
     public function testEmitDataNullWithoutNewlineWillForwardOnEnd()
     {
         $this->decoder->on('data', $this->expectCallableOnceWith(null));
@@ -169,6 +186,7 @@ class DecoderTest extends TestCase
         $this->input->emit('end');
     }
 
+    /** @return void */
     public function testEmitDataErrorWithoutNewlineWillForwardErrorOnEnd()
     {
         $this->decoder->on('data', $this->expectCallableNever());
@@ -179,6 +197,7 @@ class DecoderTest extends TestCase
         $this->input->emit('end');
     }
 
+    /** @return void */
     public function testClosingInputWillCloseDecoder()
     {
         $this->decoder->on('close', $this->expectCallableOnce());
@@ -190,6 +209,7 @@ class DecoderTest extends TestCase
         $this->assertFalse($this->decoder->isReadable());
     }
 
+    /** @return void */
     public function testClosingInputWillRemoveAllDataListeners()
     {
         $this->input->close();
@@ -198,6 +218,7 @@ class DecoderTest extends TestCase
         $this->assertEquals(array(), $this->decoder->listeners('data'));
     }
 
+    /** @return void */
     public function testClosingDecoderWillCloseInput()
     {
         $this->input->on('close', $this->expectCallableOnce());
@@ -210,6 +231,7 @@ class DecoderTest extends TestCase
         $this->assertFalse($this->decoder->isReadable());
     }
 
+    /** @return void */
     public function testClosingDecoderWillRemoveAllDataListeners()
     {
         $this->decoder->close();
@@ -218,6 +240,7 @@ class DecoderTest extends TestCase
         $this->assertEquals(array(), $this->decoder->listeners('data'));
     }
 
+    /** @return void */
     public function testClosingDecoderDuringFinalDataEventFromEndWillNotEmitEnd()
     {
         $this->decoder->on('data', $this->expectCallableOnceWith(null));
@@ -229,6 +252,7 @@ class DecoderTest extends TestCase
         $this->input->emit('end');
     }
 
+    /** @return void */
     public function testUnreadableInputWillResultInUnreadableDecoder()
     {
         $this->input->close();
@@ -237,6 +261,7 @@ class DecoderTest extends TestCase
         $this->assertFalse($this->decoder->isReadable());
     }
 
+    /** @return void */
     public function testUnreadableInputWillNotAddAnyEventListeners()
     {
         $this->input->close();
@@ -246,6 +271,7 @@ class DecoderTest extends TestCase
         $this->assertEquals(array(), $this->decoder->listeners('data'));
     }
 
+    /** @return void */
     public function testEmitErrorEventWillForwardAndClose()
     {
         $this->decoder->on('error', $this->expectCallableOnce());
@@ -254,6 +280,7 @@ class DecoderTest extends TestCase
         $this->input->emit('error', array(new \RuntimeException()));
     }
 
+    /** @return void */
     public function testPipeReturnsDestStream()
     {
         $dest = $this->getMockBuilder('React\Stream\WritableStreamInterface')->getMock();
@@ -263,6 +290,7 @@ class DecoderTest extends TestCase
         $this->assertSame($dest, $ret);
     }
 
+    /** @return void */
     public function testForwardPauseToInput()
     {
         $this->input = $this->getMockBuilder('React\Stream\ReadableStreamInterface')->getMock();
@@ -272,6 +300,7 @@ class DecoderTest extends TestCase
         $this->decoder->pause();
     }
 
+    /** @return void */
     public function testForwardResumeToInput()
     {
         $this->input = $this->getMockBuilder('React\Stream\ReadableStreamInterface')->getMock();

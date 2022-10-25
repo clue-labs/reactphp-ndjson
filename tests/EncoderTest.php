@@ -12,6 +12,7 @@ class EncoderTest extends TestCase
 
     /**
      * @before
+     * @return void
      */
     public function setUpEncoder()
     {
@@ -22,6 +23,7 @@ class EncoderTest extends TestCase
         $this->encoder = new Encoder($this->output);
     }
 
+    /** @return void */
     public function testPrettyPrintDoesNotMakeSenseForNDJson()
     {
         if (!defined('JSON_PRETTY_PRINT')) {
@@ -32,6 +34,7 @@ class EncoderTest extends TestCase
         $this->encoder = new Encoder($this->output, JSON_PRETTY_PRINT);
     }
 
+    /** @return void */
     public function testWriteString()
     {
         $this->output = $this->getMockBuilder('React\Stream\WritableStreamInterface')->getMock();
@@ -44,6 +47,7 @@ class EncoderTest extends TestCase
         $this->assertTrue($ret);
     }
 
+    /** @return void */
     public function testWriteNull()
     {
         $this->output = $this->getMockBuilder('React\Stream\WritableStreamInterface')->getMock();
@@ -55,6 +59,7 @@ class EncoderTest extends TestCase
         $this->encoder->write(null);
     }
 
+    /** @return void */
     public function testWriteInfiniteWillEmitErrorAndClose()
     {
         $this->output = $this->getMockBuilder('React\Stream\WritableStreamInterface')->getMock();
@@ -87,6 +92,7 @@ class EncoderTest extends TestCase
         }
     }
 
+    /** @return void */
     public function testWriteInvalidUtf8WillEmitErrorAndClose()
     {
         $this->output = $this->getMockBuilder('React\Stream\WritableStreamInterface')->getMock();
@@ -119,6 +125,7 @@ class EncoderTest extends TestCase
         }
     }
 
+    /** @return void */
     public function testWriteInfiniteWillEmitErrorAndCloseAlsoWhenCreatedWithThrowOnError()
     {
         if (!defined('JSON_THROW_ON_ERROR')) {
@@ -140,6 +147,7 @@ class EncoderTest extends TestCase
         $this->assertFalse($this->encoder->isWritable());
     }
 
+    /** @return void */
     public function testEndWithoutDataWillEndOutputWithoutData()
     {
         $this->output = $this->getMockBuilder('React\Stream\WritableStreamInterface')->getMock();
@@ -152,6 +160,7 @@ class EncoderTest extends TestCase
         $this->encoder->end();
     }
 
+    /** @return void */
     public function testEndWithDataWillForwardDataAndEndOutputWithoutData()
     {
         $this->output = $this->getMockBuilder('React\Stream\WritableStreamInterface')->getMock();
@@ -164,6 +173,7 @@ class EncoderTest extends TestCase
         $this->encoder->end(true);
     }
 
+    /** @return void */
     public function testClosingEncoderClosesOutput()
     {
         $this->encoder->on('close', $this->expectCallableOnce());
@@ -172,6 +182,7 @@ class EncoderTest extends TestCase
         $this->encoder->close();
     }
 
+    /** @return void */
     public function testClosingOutputClosesEncoder()
     {
         $this->encoder->on('close', $this->expectCallableOnce());
@@ -180,6 +191,7 @@ class EncoderTest extends TestCase
         $this->output->close();
     }
 
+    /** @return void */
     public function testPassingClosedStreamToEncoderWillCloseImmediately()
     {
         $this->output = $this->getMockBuilder('React\Stream\WritableStreamInterface')->getMock();
@@ -189,6 +201,7 @@ class EncoderTest extends TestCase
         $this->assertFalse($this->encoder->isWritable());
     }
 
+    /** @return void */
     public function testWritingToClosedStreamWillNotForwardData()
     {
         $this->output = $this->getMockBuilder('React\Stream\WritableStreamInterface')->getMock();
@@ -200,6 +213,7 @@ class EncoderTest extends TestCase
         $this->encoder->write("discarded");
     }
 
+    /** @return void */
     public function testErrorEventWillForwardAndClose()
     {
         $this->encoder->on('error', $this->expectCallableOnce());
@@ -210,6 +224,7 @@ class EncoderTest extends TestCase
         $this->assertFalse($this->output->isWritable());
     }
 
+    /** @return void */
     public function testDrainEventWillForward()
     {
         $this->encoder->on('drain', $this->expectCallableOnce());
