@@ -65,7 +65,7 @@ class TestCase extends BaseTestCase
                 $this->expectExceptionCode($exceptionCode);
             }
         } else {
-            // legacy PHPUnit 4
+            // @phpstan-ignore-next-line method only exists in legacy PHPUnit 4
             parent::setExpectedException($exception, $exceptionMessage, $exceptionCode);
         }
     }

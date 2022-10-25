@@ -15,6 +15,7 @@
         "react/stream": "^1.2"
     },
     "require-dev": {
+        "phpstan/phpstan": "1.8.10 || 1.4.10",
         "phpunit/phpunit": "^9.5 || ^5.7 || ^4.8.35",
         "react/event-loop": "^1.2"
     },

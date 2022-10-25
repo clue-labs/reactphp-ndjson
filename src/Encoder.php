@@ -65,6 +65,7 @@ class Encoder extends EventEmitter implements WritableStreamInterface
             $errstr = null;
             \set_error_handler(function ($_, $error) use (&$errstr) {
                 $errstr = $error;
+                return true;
             });
 
             // encode data with options given in ctor (depth not supported)
